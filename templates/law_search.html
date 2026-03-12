@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Søg i Dansk Lovgivning</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 40px;
+            border-radius: 15px 15px 0 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+
+        .search-section {
+            background: white;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        #searchInput {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        #searchInput:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        #searchButton {
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        #searchButton:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        #searchButton:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .search-info {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        .results-section {
+            background: white;
+            padding: 30px;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            min-height: 200px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+
+        .loading::after {
+            content: '...';
+            animation: dots 1.5s steps(4, end) infinite;
+        }
+
+        @keyframes dots {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60%, 100% { content: '...'; }
+        }
+
+        .error {
+            background: #fee;
+            border-left: 4px solid #e74c3c;
+            padding: 20px;
+            border-radius: 8px;
+            color: #c0392b;
+            margin: 20px 0;
+        }
+
+        .success-message {
+            background: #d5f4e6;
+            border-left: 4px solid #27ae60;
+            padding: 15px 20px;
+            border-radius: 8px;
+            color: #27ae60;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .law-card {
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .law-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .law-card h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .law-meta {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .law-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .law-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .detail-item {
+            background: white;
+            padding: 12px;
+            border-radius: 6px;
+            border-left: 3px solid #667eea;
+        }
+
+        .detail-label {
+            font-size: 0.85rem;
+            color: #7f8c8d;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .law-actions {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+        }
+
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #2c3e50;
+        }
+
+        .btn-secondary:hover {
+            background: #d0d0d0;
+        }
+
+        .law-text-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 900px;
+            margin: 50px auto;
+            border-radius: 15px;
+            padding: 30px;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #7f8c8d;
+            background: none;
+            border: none;
+            padding: 0;
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+        }
+
+        .modal-close:hover {
+            color: #2c3e50;
+        }
+
+        .law-text-content {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            max-height: 500px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #7f8c8d;
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .empty-state h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .search-form {
+                flex-direction: column;
+            }
+
+            #searchButton {
+                width: 100%;
+            }
+
+            .law-meta {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .law-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔍 Søg i Dansk Lovgivning</h1>
+            <p>Find love, bekendtgørelser og juridiske dokumenter</p>
+        </div>
+
+        <div class="search-section">
+            <form class="search-form" onsubmit="searchLaws(event)">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Søg efter love (f.eks. 'grundlov', 'skat', 'miljø')..."
+                    required
+                >
+                <button type="submit" id="searchButton">Søg</button>
+            </form>
+            <div class="search-info">
+                💡 Tip: Søg efter emner, lovnumre eller nøgleord
+            </div>
+        </div>
+
+        <div class="results-section" id="resultsSection">
+            <div class="empty-state">
+                <div class="empty-state-icon">📚</div>
+                <h3>Klar til at søge</h3>
+                <p>Indtast et søgeord ovenfor for at finde relevante love</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for law text -->
+    <div class="law-text-modal" id="lawTextModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <h2 id="modalTitle"></h2>
+            <div class="law-text-content" id="modalText"></div>
+        </div>
+    </div>
+
+    <script>
+        async function searchLaws(event) {
+            event.preventDefault();
+            
+            const searchInput = document.getElementById('searchInput');
+            const searchButton = document.getElementById('searchButton');
+            const resultsSection = document.getElementById('resultsSection');
+            const query = searchInput.value.trim();
+            
+            if (!query) return;
+            
+            // Show loading
+            searchButton.disabled = true;
+            resultsSection.innerHTML = '<div class="loading">Søger i lovdatabasen</div>';
+            
+            try {
+                const response = await fetch('/api/search', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ query, limit: 20 })
+                });
+                
+                const data = await response.json();
+                
+                if (!data.success) {
+                    resultsSection.innerHTML = `<div class="error">❌ ${data.error}</div>`;
+                    return;
+                }
+                
+                displayResults(data);
+                
+            } catch (error) {
+                resultsSection.innerHTML = `
+                    <div class="error">
+                        ❌ Netværksfejl: Kunne ikke forbinde til serveren.<br>
+                        Tjek din internetforbindelse og prøv igen.
+                    </div>
+                `;
+            } finally {
+                searchButton.disabled = false;
+            }
+        }
+        
+        function displayResults(data) {
+            const resultsSection = document.getElementById('resultsSection');
+            
+            if (data.count === 0) {
+                resultsSection.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🔍</div>
+                        <h3>Ingen resultater fundet</h3>
+                        <p>Prøv med andre søgeord</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = `
+                <div class="success-message">
+                    ✅ Fandt ${data.count} ${data.count === 1 ? 'lov' : 'love'} for "${data.query}"
+                </div>
+            `;
+            
+            data.results.forEach(law => {
+                html += `
+                    <div class="law-card" onclick="showLawDetails(${law.year}, ${law.number})">
+                        <h3>${law.title || 'Ingen titel'}</h3>
+                        <div class="law-meta">
+                            <span>📋 LOV nr ${law.number} af ${law.year}</span>
+                            ${law.ministry ? `<span>🏛️ ${law.ministry}</span>` : ''}
+                            ${law.effective_date ? `<span>📅 ${law.effective_date}</span>` : ''}
+                        </div>
+                        ${law.popular_title ? `<p><strong>Populært navn:</strong> ${law.popular_title}</p>` : ''}
+                        <div class="law-actions" onclick="event.stopPropagation()">
+                            <button class="btn btn-primary" onclick="viewLawText(${law.year}, ${law.number})">
+                                📄 Se lovtekst
+                            </button>
+                            <button class="btn btn-secondary" onclick="showLawDetails(${law.year}, ${law.number})">
+                                ℹ️ Detaljer
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            resultsSection.innerHTML = html;
+        }
+        
+        async function showLawDetails(year, number) {
+            const resultsSection = document.getElementById('resultsSection');
+            const originalContent = resultsSection.innerHTML;
+            
+            resultsSection.innerHTML = '<div class="loading">Henter lovdetaljer</div>';
+            
+            try {
+                const response = await fetch(`/api/law/${year}/${number}`);
+                const data = await response.json();
+                
+                if (!data.success) {
+                    alert(data.error);
+                    resultsSection.innerHTML = originalContent;
+                    return;
+                }
+                
+                const law = data.law;
+                resultsSection.innerHTML = `
+                    <button class="btn btn-secondary" onclick="location.reload()" style="margin-bottom: 20px;">
+                        ← Tilbage til søgeresultater
+                    </button>
+                    <div class="law-card">
+                        <h3>${law.title}</h3>
+                        <div class="law-details">
+                            <div class="detail-item">
+                                <div class="detail-label">LOV nummer</div>
+                                <div class="detail-value">${law.number} af ${law.year}</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Ministerium</div>
+                                <div class="detail-value">${law.ministry || 'N/A'}</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Ikrafttrædelsesdato</div>
+                                <div class="detail-value">${law.effective_date || 'N/A'}</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Status</div>
+                                <div class="detail-value">${law.historical ? 'Historisk' : 'Aktiv'}</div>
+                            </div>
+                            ${law.popular_title ? `
+                            <div class="detail-item">
+                                <div class="detail-label">Populært navn</div>
+                                <div class="detail-value">${law.popular_title}</div>
+                            </div>
+                            ` : ''}
+                            <div class="detail-item">
+                                <div class="detail-label">Ændringer</div>
+                                <div class="detail-value">${data.amendments_count} ${data.amendments_count === 1 ? 'ændring' : 'ændringer'}</div>
+                            </div>
+                        </div>
+                        <div class="law-actions">
+                            <button class="btn btn-primary" onclick="viewLawText(${year}, ${number})">
+                                📄 Se fuld lovtekst
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+            } catch (error) {
+                alert('Fejl ved hentning af lovdetaljer');
+                resultsSection.innerHTML = originalContent;
+            }
+        }
+        
+        async function viewLawText(year, number) {
+            const modal = document.getElementById('lawTextModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalText = document.getElementById('modalText');
+            
+            modalTitle.textContent = `LOV nr ${number} af ${year}`;
+            modalText.innerHTML = '<div class="loading">Henter lovtekst</div>';
+            modal.style.display = 'block';
+            
+            try {
+                const response = await fetch(`/api/law/${year}/${number}/text`);
+                const data = await response.json();
+                
+                if (!data.success) {
+                    modalText.innerHTML = `<div class="error">${data.error}</div>`;
+                    return;
+                }
+                
+                modalText.textContent = data.text;
+                
+            } catch (error) {
+                modalText.innerHTML = '<div class="error">Fejl ved hentning af lovtekst</div>';
+            }
+        }
+        
+        function closeModal() {
+            document.getElementById('lawTextModal').style.display = 'none';
+        }
+        
+        // Close modal on outside click
+        window.onclick = function(event) {
+            const modal = document.getElementById('lawTextModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+        
+        // Close modal on Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

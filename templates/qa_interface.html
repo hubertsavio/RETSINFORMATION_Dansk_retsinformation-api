@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spørg om Dansk Lovgivning</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .chat-container {
+            padding: 30px;
+            min-height: 400px;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .message {
+            margin-bottom: 20px;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.user {
+            text-align: right;
+        }
+
+        .message-bubble {
+            display: inline-block;
+            padding: 15px 20px;
+            border-radius: 20px;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+
+        .message.user .message-bubble {
+            background: #667eea;
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+
+        .message.assistant .message-bubble {
+            background: #f0f0f0;
+            color: #2c3e50;
+            border-bottom-left-radius: 5px;
+        }
+
+        .law-card {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .law-card h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .law-card .meta {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .law-card .detail {
+            margin: 8px 0;
+            padding: 8px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+
+        .law-card .detail strong {
+            color: #2c3e50;
+        }
+
+        .search-result {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .search-result:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .markdown-content {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+            margin: 10px 0;
+        }
+
+        .input-container {
+            padding: 30px;
+            background: #f8f9fa;
+            border-top: 1px solid #dee2e6;
+        }
+
+        .input-wrapper {
+            display: flex;
+            gap: 10px;
+        }
+
+        #questionInput {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid #dee2e6;
+            border-radius: 25px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        #questionInput:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        #askButton {
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        #askButton:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        #askButton:active {
+            transform: translateY(0);
+        }
+
+        #askButton:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #7f8c8d;
+        }
+
+        .loading::after {
+            content: '...';
+            animation: dots 1.5s steps(4, end) infinite;
+        }
+
+        @keyframes dots {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60%, 100% { content: '...'; }
+        }
+
+        .examples {
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .examples h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .example-question {
+            background: white;
+            padding: 10px 15px;
+            margin: 5px 0;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-left: 3px solid #667eea;
+        }
+
+        .example-question:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .welcome-message {
+            text-align: center;
+            padding: 40px 20px;
+            color: #7f8c8d;
+        }
+
+        .welcome-message h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .input-wrapper {
+                flex-direction: column;
+            }
+
+            #askButton {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏛️ Spørg om Dansk Lovgivning</h1>
+            <p>Stil spørgsmål om danske love og få svar med det samme</p>
+        </div>
+
+        <div class="chat-container" id="chatContainer">
+            <div class="welcome-message">
+                <h2>Velkommen!</h2>
+                <p>Stil et spørgsmål om dansk lovgivning, og jeg vil hjælpe dig med at finde svaret.</p>
+                
+                <div class="examples">
+                    <h4>📝 Eksempler på spørgsmål:</h4>
+                    <div class="example-question" onclick="askExample('Hvad handler lov 616 af 2024 om?')">
+                        💡 Hvad handler lov 616 af 2024 om?
+                    </div>
+                    <div class="example-question" onclick="askExample('Fortæl mig om grundloven')">
+                        💡 Fortæl mig om grundloven
+                    </div>
+                    <div class="example-question" onclick="askExample('Find love om skat')">
+                        💡 Find love om skat
+                    </div>
+                    <div class="example-question" onclick="askExample('Vis mig teksten i lov 616 af 2024')">
+                        💡 Vis mig teksten i lov 616 af 2024
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="input-container">
+            <div class="input-wrapper">
+                <input 
+                    type="text" 
+                    id="questionInput" 
+                    placeholder="Stil dit spørgsmål her..."
+                    onkeypress="if(event.key === 'Enter') askQuestion()"
+                >
+                <button id="askButton" onclick="askQuestion()">Spørg</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function addMessage(text, isUser = false) {
+            const chatContainer = document.getElementById('chatContainer');
+            const message = document.createElement('div');
+            message.className = `message ${isUser ? 'user' : 'assistant'}`;
+            message.innerHTML = `<div class="message-bubble">${text}</div>`;
+            chatContainer.appendChild(message);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        function addLawCard(law) {
+            const chatContainer = document.getElementById('chatContainer');
+            const card = document.createElement('div');
+            card.className = 'message assistant';
+            card.innerHTML = `
+                <div class="message-bubble" style="max-width: 90%;">
+                    <div class="law-card">
+                        <h3>${law.title}</h3>
+                        <div class="meta">LOV nr ${law.number} af ${law.year}</div>
+                        ${law.popular_title ? `<div class="detail"><strong>Populært navn:</strong> ${law.popular_title}</div>` : ''}
+                        <div class="detail"><strong>Ministerium:</strong> ${law.ministry || 'N/A'}</div>
+                        <div class="detail"><strong>Ikrafttrædelsesdato:</strong> ${law.effective_date || 'N/A'}</div>
+                        <div class="detail"><strong>Status:</strong> ${law.historical ? 'Historisk' : 'Aktiv'}</div>
+                    </div>
+                </div>
+            `;
+            chatContainer.appendChild(card);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        function addSearchResults(results, message) {
+            const chatContainer = document.getElementById('chatContainer');
+            const container = document.createElement('div');
+            container.className = 'message assistant';
+            
+            let html = `<div class="message-bubble" style="max-width: 90%;"><p>${message}</p>`;
+            results.forEach(law => {
+                html += `
+                    <div class="search-result" onclick="askExample('Hvad handler lov ${law.number} af ${law.year} om?')">
+                        <strong>${law.title}</strong><br>
+                        <small>LOV nr ${law.number} af ${law.year}</small>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            
+            container.innerHTML = html;
+            chatContainer.appendChild(container);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        function addMarkdown(markdown) {
+            const chatContainer = document.getElementById('chatContainer');
+            const container = document.createElement('div');
+            container.className = 'message assistant';
+            container.innerHTML = `
+                <div class="message-bubble" style="max-width: 90%;">
+                    <p><strong>Lovtekst:</strong></p>
+                    <div class="markdown-content">${escapeHtml(markdown)}</div>
+                </div>
+            `;
+            chatContainer.appendChild(container);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        async function askQuestion() {
+            const input = document.getElementById('questionInput');
+            const button = document.getElementById('askButton');
+            const question = input.value.trim();
+            
+            if (!question) return;
+            
+            // Add user message
+            addMessage(question, true);
+            input.value = '';
+            button.disabled = true;
+            
+            // Show loading
+            const loadingId = 'loading-' + Date.now();
+            addMessage(`<span id="${loadingId}" class="loading">Søger</span>`, false);
+            
+            try {
+                const response = await fetch('/api/ask', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ question })
+                });
+                
+                const data = await response.json();
+                
+                // Remove loading message
+                document.getElementById(loadingId).parentElement.parentElement.remove();
+                
+                if (data.error) {
+                    addMessage(`❌ ${data.error}`, false);
+                } else if (data.type === 'search_results') {
+                    addSearchResults(data.results, data.message);
+                } else if (data.type === 'law_info') {
+                    addLawCard(data.law);
+                    
+                    if (data.markdown) {
+                        addMarkdown(data.markdown);
+                    }
+                    
+                    if (data.amendments) {
+                        addMessage(`📝 Denne lov har ${data.amendments.length} ændringer`, false);
+                    }
+                } else if (data.type === 'no_results' || data.type === 'not_found') {
+                    addMessage(data.message, false);
+                }
+                
+            } catch (error) {
+                document.getElementById(loadingId).parentElement.parentElement.remove();
+                addMessage('❌ Der opstod en fejl. Prøv venligst igen.', false);
+            } finally {
+                button.disabled = false;
+            }
+        }
+
+        function askExample(question) {
+            document.getElementById('questionInput').value = question;
+            askQuestion();
+        }
+    </script>
+</body>
+</html>

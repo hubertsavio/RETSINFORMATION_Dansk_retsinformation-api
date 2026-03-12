@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retsinformation API Demo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏛️ Retsinformation API Demo</h1>
+            <p class="subtitle">Søg og hent dansk lovgivning</p>
+        </header>
+
+        <main>
+            <!-- Search Section -->
+            <section class="search-section">
+                <h2>Søg i lovgivning</h2>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Søg efter love (f.eks. 'grundlov', 'skat', 'straffelov')">
+                    <button id="searchBtn" onclick="searchLaws()">Søg</button>
+                </div>
+                <div id="searchResults" class="results-container"></div>
+            </section>
+
+            <!-- Get Specific Law Section -->
+            <section class="law-section">
+                <h2>Hent specifik lov</h2>
+                <div class="law-form">
+                    <div class="form-group">
+                        <label for="lawYear">År:</label>
+                        <input type="number" id="lawYear" placeholder="2024" min="1900" max="2100">
+                    </div>
+                    <div class="form-group">
+                        <label for="lawNumber">Nummer:</label>
+                        <input type="number" id="lawNumber" placeholder="616" min="1">
+                    </div>
+                    <button onclick="getLaw()">Hent lov</button>
+                </div>
+                <div id="lawDetails" class="results-container"></div>
+            </section>
+
+            <!-- Law Amendments Section -->
+            <section class="amendments-section">
+                <h2>Hent ændringshistorik</h2>
+                <div class="law-form">
+                    <div class="form-group">
+                        <label for="amendYear">År:</label>
+                        <input type="number" id="amendYear" placeholder="2024" min="1900" max="2100">
+                    </div>
+                    <div class="form-group">
+                        <label for="amendNumber">Nummer:</label>
+                        <input type="number" id="amendNumber" placeholder="616" min="1">
+                    </div>
+                    <button onclick="getAmendments()">Hent ændringer</button>
+                </div>
+                <div id="amendmentResults" class="results-container"></div>
+            </section>
+
+            <!-- Law Version at Date Section -->
+            <section class="version-section">
+                <h2>Hent lovversion på dato</h2>
+                <div class="law-form">
+                    <div class="form-group">
+                        <label for="versionYear">År:</label>
+                        <input type="number" id="versionYear" placeholder="2024" min="1900" max="2100">
+                    </div>
+                    <div class="form-group">
+                        <label for="versionNumber">Nummer:</label>
+                        <input type="number" id="versionNumber" placeholder="616" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="versionDate">Dato:</label>
+                        <input type="date" id="versionDate">
+                    </div>
+                    <button onclick="getLawVersion()">Hent version</button>
+                </div>
+                <div id="versionResults" class="results-container"></div>
+            </section>
+
+            <!-- Markdown Section -->
+            <section class="markdown-section">
+                <h2>Hent lovtekst (Markdown)</h2>
+                <div class="law-form">
+                    <div class="form-group">
+                        <label for="mdYear">År:</label>
+                        <input type="number" id="mdYear" placeholder="2024" min="1900" max="2100">
+                    </div>
+                    <div class="form-group">
+                        <label for="mdNumber">Nummer:</label>
+                        <input type="number" id="mdNumber" placeholder="616" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="mdParagraphs">Paragraffer (valgfrit):</label>
+                        <input type="text" id="mdParagraphs" placeholder="1-5">
+                    </div>
+                    <button onclick="getMarkdown()">Hent Markdown</button>
+                </div>
+                <div id="markdownResults" class="results-container"></div>
+            </section>
+
+            <!-- PDF Download Section -->
+            <section class="pdf-section">
+                <h2>Download som PDF</h2>
+                <div class="law-form">
+                    <div class="form-group">
+                        <label for="pdfYear">År:</label>
+                        <input type="number" id="pdfYear" placeholder="2024" min="1900" max="2100">
+                    </div>
+                    <div class="form-group">
+                        <label for="pdfNumber">Nummer:</label>
+                        <input type="number" id="pdfNumber" placeholder="616" min="1">
+                    </div>
+                    <button onclick="downloadPDF()">Download PDF</button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Data fra <a href="https://retsinformation-api.dk" target="_blank">Retsinformation API</a></p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
