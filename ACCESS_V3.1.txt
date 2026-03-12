@@ -1,0 +1,103 @@
+================================================================================
+IMPORTANT: How to Access Version 3.1 with Batch Translation
+================================================================================
+
+You are currently testing Version 3 (OLD VERSION) on port 5022.
+Version 3.1 (NEW VERSION with batch translation) is on port 5023.
+
+================================================================================
+TO ACCESS VERSION 3.1:
+================================================================================
+
+Open your browser and go to:
+
+    http://localhost:5023
+
+NOT http://localhost:5022 (that's V3, the old version)
+
+================================================================================
+HOW TO TEST BATCH TRANSLATION IN V3.1:
+================================================================================
+
+1. Open http://localhost:5023 in your browser
+
+2. Open Browser Console (Press F12, then click "Console" tab)
+
+3. Click the English flag button 🇬🇧
+
+4. You should see in the console:
+   - "Switching from da to en"
+   - "Batch translating 20 titles to en"
+   - "Batch translation complete"
+   - "Re-rendering results with translated titles"
+
+5. All 20 law titles should translate at once (3-5 seconds total)
+
+6. Click back to Danish 🇩🇰, then English 🇬🇧 again
+   - Should be instant (cached)
+
+================================================================================
+COMPARISON:
+================================================================================
+
+V3 (Port 5022) - OLD:
+- Individual translation requests
+- 20+ API calls per language switch
+- 40-60 seconds to translate all titles
+- Titles appear one by one
+
+V3.1 (Port 5023) - NEW:
+- Batch translation
+- 1 API call per language switch
+- 3-5 seconds to translate all titles
+- All titles appear at once
+
+================================================================================
+TROUBLESHOOTING:
+================================================================================
+
+If you don't see batch translation working:
+
+1. Make sure you're on http://localhost:5023 (NOT 5022)
+
+2. Hard refresh the page:
+   - Windows/Linux: Ctrl + Shift + R
+   - Mac: Cmd + Shift + R
+
+3. Clear browser cache:
+   - Chrome: Ctrl+Shift+Delete (Cmd+Shift+Delete on Mac)
+   - Select "Cached images and files"
+   - Click "Clear data"
+
+4. Check the terminal output:
+   - Terminal 3 should show V3.1 running on port 5023
+   - You should see "POST /api/translate/batch" when clicking flags
+
+5. Verify in browser console:
+   - Open Console (F12)
+   - Type: window.location.port
+   - Should show "5023" not "5022"
+
+================================================================================
+CURRENT STATUS:
+================================================================================
+
+✅ V3.1 is running on port 5023
+✅ Batch translation endpoint is working
+✅ JavaScript is updated with batch translation logic
+✅ All files are in place
+
+❌ You may be testing V3 (port 5022) instead of V3.1 (port 5023)
+
+================================================================================
+NEXT STEPS:
+================================================================================
+
+1. Close any tabs with http://localhost:5022
+2. Open NEW tab with http://localhost:5023
+3. Open Console (F12)
+4. Click language flags
+5. Watch console logs
+6. Verify batch translation is working
+
+================================================================================

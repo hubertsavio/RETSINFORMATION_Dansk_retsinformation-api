@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="i18n-title" content="app_title">
+    <title>Bill Details - Danish Legal Information System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖️</text></svg>">
+</head>
+<body>
+    <!-- Header with Language Selector -->
+    <header class="app-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1 class="app-title">
+                        <span class="app-icon">⚖️</span>
+                        <span data-i18n="app_title">Danish Legal Information System</span>
+                    </h1>
+                </div>
+                <div class="header-right">
+                    <div class="language-buttons">
+                        <button class="lang-btn active" data-lang="da" title="Dansk">
+                            🇩🇰
+                        </button>
+                        <button class="lang-btn" data-lang="en" title="English">
+                            🇬🇧
+                        </button>
+                        <button class="lang-btn" data-lang="it" title="Italiano">
+                            🇮🇹
+                        </button>
+                        <button class="lang-btn" data-lang="fr" title="Français">
+                            🇫🇷
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Back Button -->
+            <div class="back-button-container">
+                <a href="/" class="btn btn-secondary">
+                    ← <span data-i18n="back_to_search">Back to Search</span>
+                </a>
+            </div>
+
+            <!-- Bill Details Container -->
+            <div id="billDetails" class="detail-container">
+                <!-- Content will be loaded here -->
+            </div>
+
+            <!-- Loading Overlay -->
+            <div id="loadingOverlay" class="loading-overlay" style="display: flex;">
+                <div class="loading-spinner"></div>
+                <p class="loading-text" data-i18n="loading">Loading...</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <div class="container">
+            <p>&copy; 2026 Danish Legal Information System V2 | Data from <a href="https://retsinformation-api.dk" target="_blank">Retsinformation API</a></p>
+            <p class="translation-notice">
+                <span data-i18n="translation_powered_by">Translations powered by</span> 
+                <strong>IBM Granite (Ollama)</strong>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Pass bill ID to JavaScript
+        const BILL_ID = "{{ bill_id }}";
+    </script>
+    <script src="{{ url_for('static', filename='js/i18n.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/bill-detail.js') }}"></script>
+</body>
+</html>
