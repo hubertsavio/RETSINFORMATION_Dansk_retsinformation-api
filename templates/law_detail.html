@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lov Detaljer - Retsinformation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>§</text></svg>">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">
+                    <a href="/">
+                        <span class="logo-symbol">§</span>
+                        Retsinformation Søgning
+                    </a>
+                </h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="/">Hjem</a> / <span id="breadcrumb-title">Lov Detaljer</span>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div id="loading" class="loading">
+                <div class="spinner"></div>
+                <p>Henter lovdata...</p>
+            </div>
+
+            <!-- Error Message -->
+            <div id="error" class="error-message hidden"></div>
+
+            <!-- Law Details -->
+            <div id="law-details" class="detail-container hidden">
+                <div class="detail-header">
+                    <h1 id="law-title"></h1>
+                    <div class="detail-meta">
+                        <span id="law-number" class="badge"></span>
+                        <span id="law-type" class="badge badge-secondary"></span>
+                    </div>
+                </div>
+
+                <div class="detail-tabs">
+                    <button class="detail-tab-button active" data-tab="overview">Oversigt</button>
+                    <button class="detail-tab-button" data-tab="structure">Struktur</button>
+                    <button class="detail-tab-button" data-tab="versions">Versioner</button>
+                    <button class="detail-tab-button" data-tab="amendments">Ændringer</button>
+                    <button class="detail-tab-button" data-tab="history">Historie</button>
+                </div>
+
+                <!-- Overview Tab -->
+                <div id="overview-tab" class="detail-tab-content active">
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <h3>Grundlæggende Information</h3>
+                            <dl class="info-list">
+                                <dt>Kort titel:</dt>
+                                <dd id="law-short-name"></dd>
+                                <dt>Populær titel:</dt>
+                                <dd id="law-popular-title"></dd>
+                                <dt>Ministerium:</dt>
+                                <dd id="law-ministry"></dd>
+                                <dt>Ressort:</dt>
+                                <dd id="law-ressort"></dd>
+                            </dl>
+                        </div>
+
+                        <div class="info-card">
+                            <h3>Datoer</h3>
+                            <dl class="info-list">
+                                <dt>Underskrivelsesdato:</dt>
+                                <dd id="law-signature-date"></dd>
+                                <dt>Offentliggørelsesdato:</dt>
+                                <dd id="law-publication-date"></dd>
+                                <dt>Historisk:</dt>
+                                <dd id="law-historical"></dd>
+                                <dt>Konsolideret:</dt>
+                                <dd id="law-consolidated"></dd>
+                            </dl>
+                        </div>
+
+                        <div class="info-card">
+                            <h3>Identifikation</h3>
+                            <dl class="info-list">
+                                <dt>ELI URI:</dt>
+                                <dd id="law-eli-uri" class="code-text"></dd>
+                                <dt>Dokument ID:</dt>
+                                <dd id="law-document-id"></dd>
+                                <dt>Accessionsnummer:</dt>
+                                <dd id="law-accession-number"></dd>
+                            </dl>
+                        </div>
+                    </div>
+
+                    <div id="case-info" class="info-card hidden">
+                        <h3>Folketingssag</h3>
+                        <div id="case-details"></div>
+                    </div>
+
+                    <div id="actors-info" class="info-card hidden">
+                        <h3>Aktører</h3>
+                        <div id="actors-list"></div>
+                    </div>
+                </div>
+
+                <!-- Structure Tab -->
+                <div id="structure-tab" class="detail-tab-content">
+                    <div class="structure-container">
+                        <div id="law-preamble" class="structure-section hidden">
+                            <h3>Indledning</h3>
+                            <div id="preamble-content"></div>
+                        </div>
+                        <div id="law-chapters" class="structure-section">
+                            <h3>Kapitler og Paragraffer</h3>
+                            <div id="chapters-content"></div>
+                        </div>
+                        <div id="law-signature" class="structure-section hidden">
+                            <h3>Underskrift</h3>
+                            <div id="signature-content"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Versions Tab -->
+                <div id="versions-tab" class="detail-tab-content">
+                    <div id="versions-list"></div>
+                </div>
+
+                <!-- Amendments Tab -->
+                <div id="amendments-tab" class="detail-tab-content">
+                    <div id="amendments-list"></div>
+                </div>
+
+                <!-- History Tab -->
+                <div id="history-tab" class="detail-tab-content">
+                    <div id="timeline-container"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Data fra <a href="https://retsinformation-api.dk" target="_blank">Retsinformation API</a></p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/law-detail.js') }}"></script>
+</body>
+</html>

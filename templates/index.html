@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retsinformation Søgning - Danish Law Search</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>§</text></svg>">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">
+                    <span class="logo-symbol">§</span>
+                    Retsinformation Søgning
+                </h1>
+                <p class="subtitle">Søg i danske love og lovforslag</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <!-- Search Section -->
+            <section class="search-section">
+                <div class="search-tabs">
+                    <button class="tab-button active" data-tab="laws">Love</button>
+                    <button class="tab-button" data-tab="bills">Lovforslag</button>
+                </div>
+
+                <!-- Laws Search -->
+                <div id="laws-tab" class="tab-content active">
+                    <div class="search-box">
+                        <input type="text" id="laws-search" class="search-input" placeholder="Søg efter love...">
+                        <button id="laws-search-btn" class="search-button">Søg</button>
+                    </div>
+
+                    <div class="filters">
+                        <div class="filter-group">
+                            <label for="laws-ressort">Ministerium:</label>
+                            <input type="text" id="laws-ressort" placeholder="F.eks. Justitsministeriet">
+                        </div>
+                        <div class="filter-group">
+                            <label for="laws-historical">Historisk:</label>
+                            <select id="laws-historical">
+                                <option value="">Alle</option>
+                                <option value="false">Gældende</option>
+                                <option value="true">Historisk</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="laws-document-type">Dokumenttype:</label>
+                            <input type="text" id="laws-document-type" placeholder="F.eks. Lov">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bills Search -->
+                <div id="bills-tab" class="tab-content">
+                    <div class="search-box">
+                        <input type="text" id="bills-search" class="search-input" placeholder="Søg efter lovforslag...">
+                        <button id="bills-search-btn" class="search-button">Søg</button>
+                    </div>
+
+                    <div class="filters">
+                        <div class="filter-group">
+                            <label for="bills-status">Status:</label>
+                            <select id="bills-status">
+                                <option value="">Alle</option>
+                                <option value="Vedtaget">Vedtaget</option>
+                                <option value="Forkastet">Forkastet</option>
+                                <option value="Fremsat">Fremsat</option>
+                                <option value="Bortfaldet">Bortfaldet</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="bills-enacted">Vedtaget som lov:</label>
+                            <select id="bills-enacted">
+                                <option value="">Alle</option>
+                                <option value="true">Ja</option>
+                                <option value="false">Nej</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="bills-ressort">Ministerium:</label>
+                            <input type="text" id="bills-ressort" placeholder="F.eks. Justitsministeriet">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading Indicator -->
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Henter data...</p>
+            </div>
+
+            <!-- Error Message -->
+            <div id="error" class="error-message hidden"></div>
+
+            <!-- Results Section -->
+            <section id="results" class="results-section hidden">
+                <div class="results-header">
+                    <h2>Søgeresultater</h2>
+                    <span id="results-count" class="results-count"></span>
+                </div>
+                <div id="results-container" class="results-container"></div>
+                
+                <!-- Pagination -->
+                <div id="pagination" class="pagination hidden">
+                    <button id="prev-page" class="pagination-button" disabled>← Forrige</button>
+                    <span id="page-info" class="page-info"></span>
+                    <button id="next-page" class="pagination-button">Næste →</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Data fra <a href="https://retsinformation-api.dk" target="_blank">Retsinformation API</a></p>
+            <p>Denne applikation bruger offentligt tilgængelige data fra det danske Retsinformation system</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

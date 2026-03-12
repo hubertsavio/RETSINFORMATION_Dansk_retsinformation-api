@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lovforslag Detaljer - Retsinformation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>§</text></svg>">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">
+                    <a href="/">
+                        <span class="logo-symbol">§</span>
+                        Retsinformation Søgning
+                    </a>
+                </h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="/">Hjem</a> / <span id="breadcrumb-title">Lovforslag Detaljer</span>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div id="loading" class="loading">
+                <div class="spinner"></div>
+                <p>Henter lovforslag...</p>
+            </div>
+
+            <!-- Error Message -->
+            <div id="error" class="error-message hidden"></div>
+
+            <!-- Bill Details -->
+            <div id="bill-details" class="detail-container hidden">
+                <div class="detail-header">
+                    <h1 id="bill-title"></h1>
+                    <div class="detail-meta">
+                        <span id="bill-number" class="badge"></span>
+                        <span id="bill-status" class="badge"></span>
+                    </div>
+                </div>
+
+                <div class="detail-tabs">
+                    <button class="detail-tab-button active" data-tab="overview">Oversigt</button>
+                    <button class="detail-tab-button" data-tab="steps">Behandling</button>
+                    <button class="detail-tab-button" data-tab="documents">Dokumenter</button>
+                    <button class="detail-tab-button" data-tab="actors">Aktører</button>
+                    <button class="detail-tab-button" data-tab="text">Tekst</button>
+                </div>
+
+                <!-- Overview Tab -->
+                <div id="overview-tab" class="detail-tab-content active">
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <h3>Grundlæggende Information</h3>
+                            <dl class="info-list">
+                                <dt>Kort titel:</dt>
+                                <dd id="bill-short-title"></dd>
+                                <dt>Sagstype:</dt>
+                                <dd id="bill-case-type"></dd>
+                                <dt>Status:</dt>
+                                <dd id="bill-status-text"></dd>
+                                <dt>Ministerium:</dt>
+                                <dd id="bill-ressort"></dd>
+                            </dl>
+                        </div>
+
+                        <div class="info-card">
+                            <h3>Datoer og Periode</h3>
+                            <dl class="info-list">
+                                <dt>Periode:</dt>
+                                <dd id="bill-session"></dd>
+                                <dt>Afgørelsesdato:</dt>
+                                <dd id="bill-decision-date"></dd>
+                                <dt>Lovnummerdato:</dt>
+                                <dd id="bill-enactment-date"></dd>
+                                <dt>Opdateret:</dt>
+                                <dd id="bill-updated"></dd>
+                            </dl>
+                        </div>
+
+                        <div class="info-card">
+                            <h3>Resultat</h3>
+                            <dl class="info-list">
+                                <dt>Lovnummer:</dt>
+                                <dd id="bill-law-number"></dd>
+                                <dt>Afgørelsesresultat:</dt>
+                                <dd id="bill-decision-result"></dd>
+                                <dt>Retsinformation:</dt>
+                                <dd id="bill-retsinformation-link"></dd>
+                            </dl>
+                        </div>
+                    </div>
+
+                    <div id="bill-resume" class="info-card hidden">
+                        <h3>Resumé</h3>
+                        <div id="resume-content"></div>
+                    </div>
+                </div>
+
+                <!-- Steps Tab -->
+                <div id="steps-tab" class="detail-tab-content">
+                    <div class="timeline-container">
+                        <h3>Lovgivningsproces</h3>
+                        <div id="steps-list"></div>
+                    </div>
+                </div>
+
+                <!-- Documents Tab -->
+                <div id="documents-tab" class="detail-tab-content">
+                    <div class="documents-container">
+                        <h3>Dokumenter</h3>
+                        <div id="documents-list"></div>
+                    </div>
+                </div>
+
+                <!-- Actors Tab -->
+                <div id="actors-tab" class="detail-tab-content">
+                    <div class="actors-container">
+                        <h3>Involverede Aktører</h3>
+                        <div id="actors-list"></div>
+                    </div>
+                </div>
+
+                <!-- Text Tab -->
+                <div id="text-tab" class="detail-tab-content">
+                    <div class="text-container">
+                        <div id="text-content"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Data fra <a href="https://retsinformation-api.dk" target="_blank">Retsinformation API</a></p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/bill-detail.js') }}"></script>
+</body>
+</html>

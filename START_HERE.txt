@@ -1,0 +1,102 @@
+╔═══════════════════════════════════════════════════════════════════════╗
+║                                                                       ║
+║   DANISH RETSINFORMATION WEB APPLICATION                             ║
+║   Search Danish Laws and Legislative Bills                           ║
+║                                                                       ║
+╚═══════════════════════════════════════════════════════════════════════╝
+
+📖 QUICK START GUIDE
+═══════════════════════════════════════════════════════════════════════
+
+🎯 STEP 1: Extract this ZIP file
+   Extract to your Desktop or any folder you prefer
+
+🎯 STEP 2: Open Terminal/Command Prompt
+   
+   On Mac:
+   - Press Cmd+Space, type "Terminal", press Enter
+   
+   On Windows:
+   - Press Win+R, type "cmd", press Enter
+   
+   On Linux:
+   - Press Ctrl+Alt+T
+
+🎯 STEP 3: Navigate to the folder
+   
+   Type this command (adjust path if needed):
+   
+   cd ~/Desktop/retsinformation-app
+   
+   Press Enter
+
+🎯 STEP 4: Start the application
+   
+   On Mac/Linux:
+   ./start.sh
+   
+   On Windows:
+   python app.py
+   
+   Press Enter
+
+🎯 STEP 5: Open your web browser
+   
+   Go to: http://localhost:5021
+   
+   That's it! The application is now running.
+
+═══════════════════════════════════════════════════════════════════════
+
+📚 DOCUMENTATION FILES
+
+For detailed instructions, see these files:
+
+1. USER_GUIDE.md          - Complete user guide (START HERE!)
+2. QUICKSTART.md          - Quick start instructions
+3. README.md              - Technical documentation
+4. TROUBLESHOOTING.md     - Solutions to common problems
+5. TESTING.md             - Testing information
+
+═══════════════════════════════════════════════════════════════════════
+
+💡 TIPS FOR FIRST-TIME USERS
+
+✓ Leave the search box EMPTY and click "Søg" to see all results
+✓ Try the "Lovforslag" (Bills) tab - it has more complete data
+✓ Not all laws have full text - this is normal
+✓ Press Ctrl+C in Terminal to stop the application
+
+═══════════════════════════════════════════════════════════════════════
+
+🆘 NEED HELP?
+
+If you see "Ingen resultater fundet" (No results found):
+1. Leave the search box completely empty
+2. Click "Søg" button
+3. Results should appear
+
+If nothing works:
+1. Open USER_GUIDE.md for detailed help
+2. Try the test page: http://localhost:5021/test_search.html
+
+═══════════════════════════════════════════════════════════════════════
+
+📋 SYSTEM REQUIREMENTS
+
+✓ Python 3.8 or higher
+✓ Internet connection
+✓ Web browser (Chrome, Firefox, Safari, Edge)
+✓ ~10 MB disk space
+
+═══════════════════════════════════════════════════════════════════════
+
+🎉 ENJOY SEARCHING DANISH LAWS!
+
+This application provides access to:
+- 10,765+ Danish laws and regulations
+- 5,233+ Legislative bills
+- Full legislative process information
+- Document downloads
+
+═══════════════════════════════════════════════════════════════════════
