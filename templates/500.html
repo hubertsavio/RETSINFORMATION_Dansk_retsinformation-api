@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>500 - Serverfejl</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">
+                    <a href="/">
+                        <span class="logo-symbol">§</span>
+                        Retsinformation Søgning
+                    </a>
+                </h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="error-page" style="text-align: center; padding: 4rem 0;">
+                <h1 style="font-size: 4rem; color: var(--error); margin-bottom: 1rem;">500</h1>
+                <h2 style="color: var(--text-dark); margin-bottom: 2rem;">Serverfejl</h2>
+                <p style="color: var(--text-muted); margin-bottom: 2rem;">Der opstod en fejl på serveren. Prøv venligst igen senere.</p>
+                <a href="/" class="search-button">Tilbage til forsiden</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Data fra <a href="https://retsinformation-api.dk" target="_blank">Retsinformation API</a></p>
+        </div>
+    </footer>
+</body>
+</html>
