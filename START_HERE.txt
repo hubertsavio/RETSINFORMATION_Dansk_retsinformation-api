@@ -1,0 +1,154 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║          DANISH RETSINFORMATION WEB APPLICATION - VERSION 2.0                ║
+║                    Multi-Language Edition with AI Translation                ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+🌍 NEW IN VERSION 2.0:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✨ Multi-language support (English, Danish, Italian, French)
+🤖 AI-powered translation using IBM Granite via Ollama
+🔄 Real-time translation of legal documents
+💾 Smart caching for improved performance
+🎨 Beautiful language selector in the header
+📱 Fully responsive design
+
+🚀 QUICK START (5 MINUTES):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. INSTALL OLLAMA:
+   
+   macOS/Linux:
+   $ curl https://ollama.ai/install.sh | sh
+   
+   Windows:
+   Download from https://ollama.ai
+
+2. INSTALL GRANITE MODEL:
+   
+   $ ollama pull granite3.1-dense:8b
+   
+   (This downloads ~4.7 GB, please wait)
+
+3. START OLLAMA (keep this terminal open):
+   
+   $ ollama serve
+
+4. START THE APPLICATION (in a new terminal):
+   
+   $ cd retsinformation-app-v2
+   $ ./start.sh
+
+5. OPEN YOUR BROWSER:
+   
+   http://localhost:5021
+
+🎯 FEATURES:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ Search Danish laws and bills
+✓ Filter by type and status
+✓ View detailed information with metadata
+✓ Browse law structure (chapters, sections, paragraphs)
+✓ Track legislative process for bills
+✓ Switch between 4 languages instantly
+✓ AI translation of legal content
+✓ Responsive design for all devices
+
+🌐 SUPPORTED LANGUAGES:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🇩🇰 Danish (Dansk)     - Original language
+🇬🇧 English            - AI translated
+🇮🇹 Italian (Italiano) - AI translated
+🇫🇷 French (Français)  - AI translated
+
+📚 DOCUMENTATION:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📖 README.md          - Complete documentation
+⚡ QUICKSTART.md      - 5-minute setup guide
+🔧 TROUBLESHOOTING.md - Common issues and solutions
+👥 USER_GUIDE.md      - How to use the application
+
+🛠️ REQUIREMENTS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ Python 3.8 or higher
+✓ Ollama with Granite model (granite3.1-dense:8b)
+✓ 8GB+ RAM (for Granite model)
+✓ Internet connection (for API access)
+
+⚠️ IMPORTANT NOTES:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+• Ollama MUST be running before starting the application
+• First translation takes 2-5 seconds (then cached)
+• Granite model requires significant RAM (8GB+)
+• Keep Ollama terminal open while using the app
+• Translations are cached per session for performance
+
+🔍 TROUBLESHOOTING:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Problem: "Ollama is not running"
+Solution: Run "ollama serve" in a separate terminal
+
+Problem: "Granite model not found"
+Solution: Run "ollama pull granite3.1-dense:8b"
+
+Problem: Translation is slow
+Solution: First translation is slow, subsequent ones are cached
+
+Problem: Port 5021 already in use
+Solution: Edit app.py and change the port number
+
+For more help, see TROUBLESHOOTING.md
+
+💡 TIPS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+• Your language preference is saved automatically
+• Danish content loads fastest (no translation needed)
+• Use filters to narrow search results
+• Translations are cached for better performance
+• Close other apps to free RAM for Granite model
+
+🎓 LEARNING PATH:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Start with QUICKSTART.md (5 minutes)
+2. Try searching for "straffeloven" (criminal law)
+3. Switch languages to see AI translation
+4. Explore law structure and versions
+5. Read README.md for advanced features
+
+🆘 NEED HELP?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Check QUICKSTART.md for setup instructions
+2. Read TROUBLESHOOTING.md for common issues
+3. Verify Ollama is running: curl http://localhost:11434/api/tags
+4. Check Granite model: ollama list
+5. View application logs in the terminal
+
+📞 TECHNICAL SUPPORT:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+• Retsinformation API: https://retsinformation-api.dk/docs
+• Ollama Documentation: https://ollama.ai/docs
+• IBM Granite: https://www.ibm.com/granite
+• Flask Documentation: https://flask.palletsprojects.com
+
+🎉 ENJOY EXPLORING DANISH LAW IN YOUR LANGUAGE!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Version: 2.0.0
+Last Updated: March 2026
+License: Educational/Research Use
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                    Ready to start? Run: ./start.sh                           ║
+╚══════════════════════════════════════════════════════════════════════════════╝
